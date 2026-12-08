@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Tilda: сайт как конструктор</title>
+<meta name="claude:search" content="Интерактивная презентация-сайт о конструкторе Tilda с 13 слайдами: мини-конструктор страницы, перетаскиваемый Zero Block, ползунок «время: код против Tilda», викторина с конфетти. На каждом слайде рамка телефона 9:16, куда можно загрузить вертикальное видео из TikTok. Яркий необрутализм.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--alt:#fff3c9;--ink:#14123a;--card:#fff;--blue:#3b3bff;--pink:#ff3ea5;--yel:#ffe14d;--mint:#2fd9a0;--mut:#55527f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0e2a;--alt:#1a1348;--ink:#f1f0ff;--card:#1b1a45;--mut:#a9a6d8}}
+:root[data-theme="dark"]{--bg:#0f0e2a;--alt:#1a1348;--ink:#f1f0ff;--card:#1b1a45;--mut:#a9a6d8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 clamp(15px,1.45vw,19px)/1.5 Onest,system-ui,sans-serif;overflow:hidden}
+main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+section{min-height:100%;scroll-snap-align:start;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(16px,4vw,64px);padding:24px clamp(18px,6vw,90px);position:relative;overflow:hidden;background:var(--bg)}
+section:nth-child(even){background:var(--alt)}
+section::before{content:attr(data-n);position:absolute;left:-1vw;bottom:-6vw;font:800 26vw/1 Unbounded,sans-serif;color:var(--ink);opacity:.045;pointer-events:none}
+.blob{position:absolute;width:34vw;height:34vw;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none;animation:fl 9s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translate(6vw,4vw) scale(1.2)}}
+.body{display:flex;flex-direction:column;gap:16px;max-width:760px;position:relative;z-index:1}
+.body>*{opacity:0;transform:translateY(24px);transition:.6s cubic-bezier(.2,.9,.3,1.2);transition-delay:calc(var(--i,0)*90ms)}
+section.in .body>*{opacity:1;transform:none}
+h1,h2{font-family:Unbounded,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(32px,5.6vw,74px)}
+h2{font-size:clamp(26px,3.8vw,50px)}
+.lead{font-size:clamp(16px,1.7vw,22px);max-width:46ch;color:var(--mut)}
+.pill{display:inline-block;background:var(--yel);color:#14123a;font-weight:600;padding:4px 14px;border-radius:99px;width:fit-content;transform:rotate(-2deg)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border-radius:20px;padding:16px 18px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:8px 8px 0 var(--ink)}
+.card{min-width:0;overflow-wrap:break-word}
+.card b{font-family:Unbounded,sans-serif;font-weight:500;display:block;margin-bottom:4px}
+.c1{background:var(--blue);color:#fff}.c2{background:var(--pink);color:#fff}.c3{background:var(--mint);color:#14123a}.c4{background:var(--yel);color:#14123a}
+.big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,32px);line-height:1.1;display:inline-block;margin-bottom:6px}
+button{font:600 1em Onest,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:99px;padding:8px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:.15s}
+button:hover{background:var(--yel);color:#14123a;transform:translate(-1px,-1px)}
+button:active{transform:translate(3px,3px);box-shadow:0 0 0}
+button:focus-visible,a:focus-visible,.ph:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+/* phone 9:16 */
+.ph{position:relative;z-index:1;height:min(80vh,780px);aspect-ratio:9/16;border:9px solid #14123a;border-radius:38px;background:repeating-linear-gradient(135deg,#14123a 0 16px,#1f1c5c 16px 32px);box-shadow:12px 12px 0 var(--pink);transform:rotate(2deg);transition:.3s;overflow:hidden;cursor:pointer;color:#fff}
+section:nth-child(even) .ph{transform:rotate(-2deg);box-shadow:-12px 12px 0 var(--blue)}
+.ph:hover{transform:rotate(0) scale(1.02)}
+.ph::after{content:"";position:absolute;top:8px;left:50%;width:30%;height:14px;background:#14123a;border-radius:99px;transform:translateX(-50%);z-index:3}
+.ph .scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;font-weight:600}
+.ph .scr i{width:64px;height:64px;border-radius:50%;background:var(--pink);display:grid;place-items:center;animation:pulse 2s infinite}
+.ph .scr i::after{content:"";border-left:19px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.ph small{font-weight:400;opacity:.75}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#000}
+.ph input{display:none}
+.trk{height:12px;border:2px solid var(--ink);border-radius:9px;background:var(--card);overflow:hidden}.trk i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width .5s}
+.tl button.on{background:var(--pink);color:#fff}
+/* hero */
+#typ{color:var(--pink);border-right:4px solid var(--pink);padding-right:4px}
+.mq{overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink);padding:8px 0;max-width:100%}
+.mq div{display:inline-block;animation:mq 18s linear infinite;font:500 1.1em Unbounded,sans-serif}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* builder */
+.site{background:var(--card);border:2px solid var(--ink);border-radius:18px;min-height:170px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.site .empty{margin:auto;color:var(--mut)}
+.sb{border-radius:10px;padding:10px 14px;font-weight:600;animation:drop .4s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(-80px) rotate(-6deg);opacity:0}}
+.zero{position:relative;height:190px;background:var(--card);border:2px dashed var(--ink);border-radius:18px;overflow:hidden;touch-action:none}
+.zero div{position:absolute;padding:10px 16px;border-radius:12px;cursor:grab;user-select:none;font:500 1em Unbounded,sans-serif;box-shadow:3px 3px 0 var(--ink)}
+/* slider */
+input[type=range]{width:100%;accent-color:var(--pink)}
+.bar{height:34px;border-radius:10px;border:2px solid var(--ink);display:flex;align-items:center;padding:0 12px;font-weight:600;color:#fff;transition:width .3s;min-width:170px;max-width:100%;white-space:nowrap}
+/* quiz */
+.opt{display:flex;gap:10px}
+.fb{min-height:48px;font-weight:600}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:20}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;font-size:.85em;margin-bottom:6px}
+#bar{position:fixed;top:0;left:0;height:6px;background:linear-gradient(90deg,var(--blue),var(--pink),var(--yel));width:0;z-index:9}
+nav{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:9}
+nav a{width:11px;height:11px;border-radius:50%;background:var(--ink);opacity:.25;display:block;transition:.2s}
+nav a.on{opacity:1;background:var(--pink);transform:scale(1.5)}
+#hint{position:fixed;left:14px;top:14px;z-index:9;font-size:13px;color:var(--mut)}
+@media(max-width:820px){section{grid-template-columns:1fr;justify-items:center;padding-top:50px;padding-bottom:30px}.ph{height:48vh;transform:none!important}nav,#hint{display:none}main{scroll-snap-type:y proximity}section::before{font-size:40vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.body>*{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div><canvas id="cf"></canvas>
+<div id="hint">Стрелки или колесо · F полный экран · T тема · двойной клик по телефону заменяет видео</div>
+<nav id="nav" aria-label="Слайды"></nav>
+<main id="m">
+
+<section data-n="01"><span class="blob" style="background:var(--pink);top:-10vw;right:10vw"></span>
+<div class="body">
+<span class="pill">Презентация</span>
+<h1>Tilda — сайт для<br><span id="typ">лендинга</span></h1>
+<p class="lead">Без программиста и без недели вёрстки. Сегодня соберём страницу прямо на слайде, подвигаем элементы и проверим, кто был внимательным.</p>
+<div class="mq" aria-hidden="true"><div>Обложка ✦ Текст ✦ Галерея ✦ Цены ✦ Форма ✦ Отзывы ✦ Подвал ✦ Обложка ✦ Текст ✦ Галерея ✦ Цены ✦ Форма ✦ Отзывы ✦ Подвал ✦ </div></div>
+</div><div class="ph" data-v></div></section>
+
+<section data-n="02"><span class="blob" style="background:var(--yel);top:-6vw;left:20vw"></span>
+<div class="body">
+<h2>Как появилась Tilda</h2>
+<p class="lead">Всё началось не с конструктора, а с дизайн-студии. Жми на точки истории и смотри, как это росло.</p>
+<div class="trk"><i id="trk"></i></div>
+<div class="row tl" id="tl"></div>
+<div class="card" id="tli" style="min-height:150px"></div>
+</div><div class="ph" data-v></div></section>
+
+<section data-n="03"><span class="blob" style="background:var(--blue);bottom:-8vw;left:30vw"></span>
+<div class="body">
+<h2>Что такое Tilda</h2>
+<p class="lead">Онлайн-конструктор лендингов, многостраничных сайтов, блогов и магазинов. Создал его Никита Обухов. Работает прямо в браузере.</p>
+<div class="grid">
+<div class="card c1"><span class="big" data-c="500" data-s="+">0</span><br>готовых блоков</div>
+<div class="card c2"><span class="big" data-c="0">0</span><br>строк кода для старта</div>
+<div class="card c3"><span class="big" data-c="1" data-s=" клик">0</span><br>до публикации</div>
+</div>
+<div class="grid">
+<div class="card"><b>Редактор</b>Правишь текст на странице, как в документе.</div>
+<div class="card"><b>Хостинг</b>Сайт живёт на серверах Tilda.</div>
+<div class="card"><b>Свой домен</b>Адрес вида ваш-сайт.com.</div>
+</div></div><div class="ph" data-v></div></section>
+
+<section data-n="03"><div class="body">
+<h2>Собери страницу сам</h2>
+<p class="lead">Жми на блоки. В Tilda страница точно так же растёт сверху вниз.</p>
+<div class="row" id="btns"></div>
+<div class="site" id="site"><span class="empty">Пока пусто. Добавь первый блок.</span></div>
+<div class="row"><button id="clr">Очистить</button><button id="rnd">Случайный сайт</button></div>
+</div><div class="ph" data-v></div></section>
+
+<section data-n="04"><span class="blob" style="background:var(--yel);top:0;left:40vw"></span>
+<div class="body">
+<h2>Zero Block: полная свобода</h2>
+<p class="lead">Нет подходящего блока? Открываешь пустой холст и двигаешь элементы, как в графическом редакторе. Попробуй перетащить плашки.</p>
+<div class="zero" id="zero">
+<div style="left:5%;top:15%;background:var(--blue);color:#fff">Заголовок</div>
+<div style="left:38%;top:55%;background:var(--pink);color:#fff">Кнопка</div>
+<div style="left:62%;top:12%;background:var(--yel);color:#14123a">Картинка</div>
+</div>
+<div class="grid">
+<div class="card"><b>Сетка</b>Привязка и выравнивание.</div>
+<div class="card"><b>Анимации</b>Эффекты при прокрутке.</div>
+<div class="card"><b>Адаптив</b>Свой вид для телефона.</div>
+</div></div><div class="ph" data-v></div></section>
+
+<section data-n="05"><div class="body">
+<h2>Что умеет из коробки</h2>
+<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="card c1"><span class="big">SEO</span><br>Заголовки, описания, адреса страниц и карта сайта.</div>
+<div class="card c2"><span class="big">Формы</span><br>Заявки на почту, в Telegram или CRM.</div>
+<div class="card c3"><span class="big">Оплата</span><br>Приём карт через подключаемые платёжные системы.</div>
+<div class="card c4"><span class="big">Мобайл</span><br>Подстройка под телефон и планшет.</div>
+</div>
+<p class="lead">Ещё: попапы, меню, поиск, мультиязычность, копирование блоков между проектами.</p>
+</div><div class="ph" data-v></div></section>
+
+<section data-n="06"><div class="body">
+<h2>Интернет-магазин за вечер</h2>
+<p class="lead">Каталог, корзина, оформление заказа. Нажми на этап, чтобы увидеть детали.</p>
+<div class="row" id="steps"></div>
+<div class="card" id="stepinfo" style="min-height:100px">Выбери этап выше.</div>
+</div><div class="ph" data-v></div></section>
+
+<section data-n="07"><span class="blob" style="background:var(--mint);top:5vw;right:30vw"></span>
+<div class="body">
+<h2>Дружит с другими сервисами</h2>
+<p class="lead">Заявки, статистика и рассылки подключаются без кода.</p>
+<div class="grid">
+<div class="card c1"><b>Аналитика</b>Яндекс Метрика, Google Analytics.</div>
+<div class="card c2"><b>CRM</b>amoCRM, Bitrix24 и другие.</div>
+<div class="card c3"><b>Таблицы</b>Данные форм в Google Таблицы.</div>
+<div class="card c4"><b>Telegram</b>Уведомления о заказах.</div>
+<div class="card"><b>Свой код</b>Блок T123 вставляет любой HTML.</div>
+</div></div><div class="ph" data-v></div></section>
+
+<section data-n="08"><div class="body">
+<h2>Сколько времени на сайт</h2>
+<p class="lead">Сдвинь ползунок: сколько страниц нужно? Цифры условные, зато наглядные.</p>
+<label for="pg"><b id="pgn">5</b> страниц</label>
+<input type="range" id="pg" min="1" max="30" value="5">
+<div class="bar" id="b1" style="background:var(--ink);color:var(--bg)"></div>
+<div class="bar" id="b2" style="background:var(--pink)"></div>
+<p id="sv" style="font-weight:600"></p>
+</div><div class="ph" data-v></div></section>
+
+<section data-n="09"><div class="body">
+<h2>Сколько это стоит</h2>
+<p class="lead">Есть бесплатный старт, платные тарифы открывают домен и больше возможностей. Актуальные цены смотри на tilda.cc.</p>
+<div class="grid">
+<div class="card"><span class="tag" style="background:var(--mint);color:#14123a">Free</span><b>Бесплатный</b>Один сайт, лимит страниц, без своего домена. Чтобы попробовать.</div>
+<div class="card c1"><span class="tag" style="background:#fff;color:#14123a">Personal</span><b>Личный</b>Свой домен, больше страниц, экспорт кода.</div>
+<div class="card c2"><span class="tag" style="background:#fff;color:#14123a">Business</span><b>Бизнес</b>Несколько сайтов, расширенные функции.</div>
+</div></div><div class="ph" data-v></div></section>
+
+<section data-n="10"><div class="body">
+<h2>Честно: плюсы и минусы</h2>
+<div class="row"><button id="bp">Плюсы</button><button id="bm">Минусы</button></div>
+<div class="grid" id="pc"></div>
+</div><div class="ph" data-v></div></section>
+
+<section data-n="11"><div class="body">
+<h2>Кому подходит Tilda</h2>
+<div class="grid">
+<div class="card c4"><b>Дизайнерам</b>Портфолио с авторской вёрсткой.</div>
+<div class="card c3"><b>Малому бизнесу</b>Лендинг услуги за пару дней.</div>
+<div class="card c2"><b>Студентам</b>Проекты и презентации-сайты.</div>
+<div class="card c1"><b>Маркетологам</b>Быстрые тесты под рекламу.</div>
+</div>
+<p class="lead">Для сервисов с личными кабинетами и сложной логикой нужна полноценная разработка.</p>
+</div><div class="ph" data-v></div></section>
+
+<section data-n="12"><span class="blob" style="background:var(--pink);bottom:0;right:20vw"></span>
+<div class="body">
+<h2>Правда или миф?</h2>
+<p class="lead" id="qn"></p>
+<div class="card" id="qt" style="font-weight:600;font-size:1.2em"></div>
+<div class="opt"><button id="qa">Правда</button><button id="qb">Миф</button></div>
+<div class="fb" id="fb"></div>
+</div><div class="ph" data-v></div></section>
+
+<section data-n="13"><div class="body">
+<span class="pill">Итог</span>
+<h1>Идея → блоки → сайт</h1>
+<p class="lead">Tilda не заменяет разработчиков везде, зато даёт собрать красивый сайт тем, кто никогда не писал код. Вопросы?</p>
+<div class="row"><button onclick="m.scrollTo({top:0})">В начало</button><button id="cfb">Салют</button></div>
+</div><div class="ph" data-v></div></section>
+
+</main>
+<script>
+const m=document.getElementById('m'),S=[...m.querySelectorAll('section')],nav=document.getElementById('nav'),bar=document.getElementById('bar');
+S.forEach((s,i)=>{s.querySelectorAll('.body>*').forEach((e,j)=>e.style.setProperty('--i',j));const a=document.createElement('a');a.href='#s'+(i+1);a.setAttribute('aria-label','Слайд '+(i+1));a.onclick=e=>{e.preventDefault();s.scrollIntoView()};nav.appendChild(a)});
+const cur=()=>Math.round(m.scrollTop/m.clientHeight);
+function upd(){const i=cur();[...nav.children].forEach((a,j)=>a.classList.toggle('on',i===j));bar.style.width=(m.scrollTop/(m.scrollHeight-m.clientHeight||1)*100)+'%'}
+m.addEventListener('scroll',upd);upd();
+addEventListener('keydown',e=>{const i=cur(),k=e.key;
+if(['ArrowDown','ArrowRight','PageDown'].includes(k)){e.preventDefault();S[Math.min(i+1,S.length-1)].scrollIntoView()}
+if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();S[Math.max(i-1,0)].scrollIntoView()}
+if(k==='f'||k==='а'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_){}}
+if(k==='t'||k==='е'){const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0f0e2a';r.dataset.theme=d?'light':'dark'}});
+/* enter: reveal, counters, video play */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;s.classList.toggle('in',e.isIntersecting);const v=s.querySelector('video');if(v){e.isIntersecting?v.play().catch(()=>{}):v.pause()}
+if(e.isIntersecting)s.querySelectorAll('[data-c]').forEach(c=>{const t=+c.dataset.c,sf=c.dataset.s||'';let n=0;const id=setInterval(()=>{n=Math.min(t,n+Math.ceil(t/30));c.textContent=n+sf;if(n>=t)clearInterval(id)},35);if(!t)c.textContent='0'+sf})}),{threshold:.55});
+S.forEach(s=>io.observe(s));
+/* typing */
+const W=['лендинга','магазина','портфолио','блога','презентации'];let wi=0,ci=0,del=false;const ty=document.getElementById('typ');
+(function tick(){const w=W[wi];ci+=del?-1:1;ty.textContent=w.slice(0,ci)||'\u200b';let d=del?45:90;if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;wi=(wi+1)%W.length;d=300}setTimeout(tick,d)})();
+/* Автоматические видео из папки videos для GitHub Pages */
+document.querySelectorAll('.ph').forEach((ph,i)=>{
+  ph.tabIndex=0;
+  const number=i+1;
+  ph.innerHTML='<div class="scr"><i></i><span>Видео '+number+'</span><small>Видео загружается автоматически</small></div>';
+  const v=document.createElement('video');
+  v.src='./videos/videosslide-'+number+'.mp4';
+  v.loop=true;
+  v.muted=true;
+  v.playsInline=true;
+  v.autoplay=true;
+  v.preload='metadata';
+  v.controls=false;
+  v.onerror=()=>{ph.querySelector('.scr').innerHTML='<span>Не удалось загрузить видео '+number+'</span><small>Проверь имя файла и формат</small>'};
+  ph.appendChild(v);
+  const playVisible=()=>{const r=ph.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){v.play().catch(()=>{})}else{v.pause()}};
+  ph.addEventListener('click',()=>{v.muted=!v.muted; if(v.paused)v.play().catch(()=>{});});
+  playVisible();
+});
+const videoObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    const v=entry.target.querySelector('video');
+    if(!v)return;
+    if(entry.isIntersecting)v.play().catch(()=>{});
+    else v.pause();
+  });
+},{threshold:0.25});
+document.querySelectorAll('.ph').forEach(ph=>videoObserver.observe(ph));
+/* history */
+S.forEach((s,i)=>s.dataset.n=String(i+1).padStart(2,'0'));
+const H=[['Студия','Никита Обухов — российский веб-дизайнер и арт-директор, владелец дизайн-студии FunkyPunky. Tilda появилась как внутренний инструмент: сайты хотелось делать быстро и красиво.'],['2014','Основана компания Tilda Publishing (так указано в официальном FAQ). Идея простая: дать красиво оформлять сайты тем, кто не дизайнер и не верстальщик.'],['2016','Август: выходит Zero Block, «редактор внутри редактора» для свободной графики и анимации. В октябре о Tilda пишет TechCrunch и называет её инструментом для всех остальных.'],['2021','Появляется фирменный шрифт Tilda Sans, расширяется Zero Block, выходят Pro-шаблоны на его основе.'],['Недавно','ИИ собирает сайт по описанию, дизайн из Figma переносится в Tilda, а у магазинов появился личный кабинет покупателя.'],['Сегодня','Сайтами на Tilda пользуются сотни тысяч людей по всему миру, а команда работает на разных континентах.']];
+function hs(i){tli.innerHTML='<b>'+H[i][0]+'</b>'+H[i][1];trk.style.width=((i+1)/H.length*100)+'%';[...tl.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+H.forEach((h,i)=>{const b=document.createElement('button');b.textContent=h[0];b.onclick=()=>hs(i);tl.appendChild(b)});hs(0);
+/* builder */
+const B=[['Обложка','#3b3bff','#fff'],['Текст','#ff3ea5','#fff'],['Галерея','#14123a','#fff'],['Цены','#2fd9a0','#14123a'],['Форма','#ffe14d','#14123a'],['Подвал','#8a87c9','#14123a']];
+const site=document.getElementById('site');
+const add=([n,bg,c])=>{const e=site.querySelector('.empty');if(e)e.remove();const d=document.createElement('div');d.className='sb';d.style.cssText='background:'+bg+';color:'+c;d.textContent=n;site.appendChild(d)};
+B.forEach(b=>{const x=document.createElement('button');x.textContent='+ '+b[0];x.onclick=()=>add(b);btns.appendChild(x)});
+clr.onclick=()=>{site.innerHTML='<span class="empty">Пока пусто. Добавь первый блок.</span>'};
+rnd.onclick=()=>{clr.onclick();add(B[0]);for(let i=0;i<3;i++)add(B[1+Math.floor(Math.random()*4)]);add(B[5])};
+document.querySelectorAll('#zero div').forEach(el=>{el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);const z=el.parentNode.getBoundingClientRect(),r=el.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
+el.onpointermove=ev=>{el.style.left=Math.max(0,Math.min(z.width-r.width,ev.clientX-z.left-dx))+'px';el.style.top=Math.max(0,Math.min(z.height-r.height,ev.clientY-z.top-dy))+'px'};el.onpointerup=()=>{el.onpointermove=null}}});
+/* shop */
+[['Каталог','Карточки товаров с фото, ценой и вариантами. Можно загрузить списком.'],['Корзина','Покупатель меняет количество и вводит промокод.'],['Оплата','Подключаешь платёжную систему, деньги идут на твой счёт.'],['Доставка','Варианты, стоимость, самовывоз.'],['Уведомление','Заказ приходит на почту и в мессенджер.']].forEach(([t,d])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{stepinfo.innerHTML='<b>'+t+'</b>'+d};steps.appendChild(b)});
+/* slider */
+function calc(){const p=+pg.value,c=p*6+20,t=Math.round((p*1.2+2)*10)/10;pgn.textContent=p;b1.style.width=Math.max(25,c/200*100)+'%';b2.style.width=Math.max(12,c/200*100*t/c)+'%';b1.textContent='Код: ~'+c+' ч';b2.textContent='Tilda: ~'+t+' ч';sv.textContent='Экономия: примерно '+Math.round((1-t/c)*100)+'% времени'}
+pg.oninput=calc;calc();
+/* pros cons */
+const P=['Быстрый старт без кода','Красивые шаблоны и свобода Zero Block','Хостинг и сертификат безопасности включены','Удобные формы и интеграции'],M=['Платная подписка, без неё сайт ограничен','Личные кабинеты и сложную логику не сделать','Много элементов в Zero Block утяжеляют страницу','Привязка к платформе, перенос не всегда простой'];
+const show=(a,c)=>{pc.innerHTML=a.map(t=>'<div class="card '+c+'">'+t+'</div>').join('')};bp.onclick=()=>show(P,'c3');bm.onclick=()=>show(M,'c2');show(P,'c3');
+/* quiz + confetti */
+const Q=[['Tilda нужна только для лендингов',0,'Миф. Есть многостраничные сайты, блоги и магазины.'],['Сайт можно сделать, не зная кода',1,'Правда. Код нужен только для особых задач.'],['На бесплатном тарифе можно подключить свой домен',0,'Миф. Для домена нужен платный тариф.'],['Сайт на Tilda открывается на телефоне',1,'Правда. Страницы адаптивны.'],['Сайт нужно хранить на своём хостинге',0,'Миф. Хостинг уже включён.']];
+let qi=0,sc=0,lock=false;
+function ask(){lock=false;fb.textContent='';if(qi>=Q.length){qt.textContent='Твой счёт: '+sc+' из '+Q.length;qn.textContent='Готово!';if(sc>=4)boom();return}qn.textContent='Вопрос '+(qi+1)+' из '+Q.length;qt.textContent=Q[qi][0]}
+function ans(v){if(lock||qi>=Q.length)return;lock=true;const ok=v===Q[qi][1];if(ok)sc++;fb.textContent=(ok?'Верно! ':'Не угадал. ')+Q[qi][2];qi++;setTimeout(ask,1800)}
+qa.onclick=()=>ans(1);qb.onclick=()=>ans(0);ask();
+const cv=document.getElementById('cf'),cx=cv.getContext('2d');
+function boom(){cv.width=innerWidth;cv.height=innerHeight;const cl=['#3b3bff','#ff3ea5','#ffe14d','#2fd9a0'],ps=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*18,vy:Math.random()*-16-3,c:cl[Math.floor(Math.random()*4)],s:Math.random()*8+4}));let f=0;
+(function a(){cx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s)});if(++f<120)requestAnimationFrame(a);else cx.clearRect(0,0,cv.width,cv.height)})()}
+cfb.onclick=boom;
+</script>
+</body>
+</html>
